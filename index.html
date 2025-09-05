@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Portfolio</title>
+    <!-- Google Fonts: Inter and Roboto Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-gray-900 text-white dark">
+
+    <!-- Navbar -->
+    <nav class="navbar rounded-full px-4 sm:px-6 md:px-8 py-3 transition-all duration-300 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center w-full">
+            <!-- Logo -->
+            <div class="flex items-center space-x-2">
+                <a class="font-bold text-base sm:text-lg md:text-xl main-text Dev">Dev<span style="color: #08f008e1;">Alpha</span></a>
+            </div>
+
+            <!-- Navbar Links (Desktop) -->
+            <ul class="hidden md:flex items-center space-x-1 md:space-x-2">
+                <li><a href="#" class="nav-link main-text hover:text-green-400 transition-colors duration-300 px-2 py-1 md:px-3 md:py-2 rounded-full text-xs sm:text-sm md:text-base">Home</a></li>
+                <li><a href="#about" class="nav-link main-text hover:text-green-400 transition-colors duration-300 px-2 py-1 md:px-3 md:py-2 rounded-full text-xs sm:text-sm md:text-base">About</a></li>
+                <li><a href="#" class="nav-link main-text hover:text-green-400 transition-colors duration-300 px-2 py-1 md:px-3 md:py-2 rounded-full text-xs sm:text-sm md:text-base">Services</a></li>
+                <li><a href="#" class="nav-link main-text hover:text-green-400 transition-colors duration-300 px-2 py-1 md:px-3 md:py-2 rounded-full text-xs sm:text-sm md:text-base">Projects</a></li>
+                <li><a href="#" class="nav-link main-text hover:text-green-400 transition-colors duration-300 px-2 py-1 md:px-3 md:py-2 rounded-full text-xs sm:text-sm md:text-base">Blog</a></li>
+                <li><a href="#" class="nav-link main-text hover:text-green-400 transition-colors duration-300 px-2 py-1 md:px-3 md:py-2 rounded-full text-xs sm:text-sm md:text-base">Contact</a></li>
+            </ul>
+
+            <!-- Contact, Theme Toggle, and Mobile Menu Buttons -->
+            <div class="flex items-center space-x-2 sm:space-x-4">
+                <button id="theme-toggle-button" class="toggle-button p-2 rounded-full hover:bg-gray-700 focus:outline-none transition-colors duration-300">
+                    <!-- Sun Icon (Light Mode) -->
+                    <svg id="sun-icon" class="w-5 h-5 sm:w-6 sm:h-6 text-yellow-400 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                    <!-- Moon Icon (Dark Mode) -->
+                    <svg id="moon-icon" class="w-5 h-5 sm:w-6 sm:h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                    </svg>
+                </button>
+                <div class="hidden whatsapp-button lg:block">
+                    <a class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 sm:px-6 rounded-full transition-colors duration-300 text-xs sm:text-sm md:text-base" href="https://chat.whatsapp.com/FqpFiHRNxSzJwYRxrTvG90?mode=ems_copy_c">
+                        WhatsApp
+                    </a>
+                </div>
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="main-text focus:outline-none">
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Sidebar -->
+    <div id="sidebar" class="sidebar fixed top-0 right-0 h-full w-full sm:w-72 shadow-lg z-50 transform translate-x-full transition-transform duration-300 ease-in-out dark">
+        <div class="p-6">
+            <button id="close-sidebar-button" class="absolute top-4 right-4 text-3xl main-text">&times;</button>
+            <div class="pt-12 text-center">
+                <ul class="space-y-6 text-lg sm:text-xl">
+                    <li><a href="#" class="main-text hover:text-green-400 transition-colors duration-300">Home</a></li>
+                    <li><a href="#about" class="main-text hover:text-green-400 transition-colors duration-300">About</a></li>
+                    <li><a href="#" class="main-text hover:text-green-400 transition-colors duration-300">Services</a></li>
+                    <li><a href="#" class="main-text hover:text-green-400 transition-colors duration-300">Projects</a></li>
+                    <li><a href="#" class="main-text hover:text-green-400 transition-colors duration-300">Blog</a></li>
+                    <li><a href="#" class="main-text hover:text-green-400 transition-colors duration-300">Contact</a></li>
+                </ul>
+                <button class="mt-8 bg-green-500 hover:bg-green-600 main-text font-bold py-3 px-8 rounded-full transition-colors duration-300 text-lg">
+                    WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section dark relative min-h-screen flex items-center justify-center overflow-hidden w-full">
+        <canvas id="particle-canvas" class="absolute inset-0 z-0"></canvas>
+        <div class="hero-content w-full px-[clamp(1rem,2vw,2rem)] relative z-10 text-center flex flex-col items-center justify-center">
+            <h1 class="text-[clamp(1.5rem,4vw,5rem)] font-bold hero-text mb-3 sm:mb-4 md:mb-5 lg:mb-6 typing-title font-roboto-mono animate-on-scroll slide-in-up">
+                Code the <span id="dynamic-word">Future</span>
+            </h1>
+            <p class="text-[clamp(0.875rem,2vw,2.5rem)] font-semibold text-green-400 mb-3 sm:mb-4 md:mb-5 lg:mb-6 animate-on-scroll scale-in delay-200 hero-subtext">
+                Empower Your Vision with Cutting-Edge Tech
+            </p>
+            <p class="text-[clamp(0.75rem,1.5vw,1.25rem)] hero-desc mb-4 sm:mb-6 md:mb-8 lg:mb-10 animate-on-scroll fade-in-up delay-400 max-w-[90%] sm:max-w-[80%] md:max-w-[70%] mx-auto">
+                Join us to create innovative solutions that shape tomorrow.
+            </p>
+            <div class="hero-buttons flex flex-col sm:flex-row justify-center gap-2 sm:gap-3 md:gap-4 lg:gap-6 animate-on-scroll pop-in delay-600">
+                <button class="bg-green-500 hover:bg-green-600 hover:scale-105 text-white font-bold py-[clamp(0.5rem,1vw,1.25rem)] px-[clamp(1rem,2vw,3rem)] rounded-full transition-all duration-300 hover:shadow-2xl hover:shadow-green-500/60 text-[clamp(0.75rem,1vw,1.25rem)] hero-btn-text">
+                    Explore Now
+                </button>
+                <button class="border-2 border-green-400 hover:bg-green-400 hover:text-gray-900 hover:scale-105 text-white font-bold py-[clamp(0.5rem,1vw,1.25rem)] px-[clamp(1rem,2vw,3rem)] rounded-full transition-all duration-300 hover:shadow-2xl hover:shadow-green-400/60 text-[clamp(0.75rem,1vw,1.25rem)] hero-btn-text">
+                    Connect With Us
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="about-section dark relative overflow-hidden mx-auto">
+        <!-- Subtle Background Code Effect -->
+        <div class="absolute inset-0 opacity-15 pointer-events-none">
+            <div class="code-bg"></div>
+        </div>
+        <!-- Header -->
+        <div class="text-center mb-12 sm:mb-14 md:mb-16 w-full">
+            <h2 class="text-[clamp(1.75rem,3vw,3.5rem)] font-bold main-text font-roboto-mono animate-on-scroll fade-in-down">About Us</h2>
+            <p class="text-[clamp(0.875rem,1.5vw,1.25rem)] text-green-400 font-semibold mt-4 mb-6 sm:mb-8 animate-on-scroll fade-in-down delay-200">Crafting Tomorrow's Technology Today</p>
+            <p class="text-[clamp(0.75rem,1vw,1.125rem)] max-w-3xl mx-auto main-text animate-on-scroll fade-in-up delay-400">We are a passionate team of innovators and coders dedicated to transforming ideas into reality through cutting-edge solutions.</p>
+        </div>
+
+        <!-- Values Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8 lg:gap-10 mb-12 sm:mb-14 md:mb-16 w-full">
+            <div class="about-card bg-gray-800 p-4 sm:p-5 md:p-6 rounded-xl shadow-lg transform transition-all duration-500 hover:scale-105 hover:rotate-3 hover:shadow-2xl hover:shadow-green-500/50 animate-on-scroll scale-in" style="animation-delay: 0.1s;">
+                <svg class="w-[clamp(2rem,5vw,3rem)] h-[clamp(2rem,5vw,3rem)] mx-auto mb-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                </svg>
+                <h3 class="text-[clamp(1rem,2vw,1.25rem)] font-bold main-text font-roboto-mono">Innovation</h3>
+                <p class="text-[clamp(0.75rem,1vw,1rem)] text-gray-400 mt-2">Pushing boundaries with creative solutions that redefine technology.</p>
+            </div>
+            <div class="about-card bg-gray-800 p-4 sm:p-5 md:p-6 rounded-xl shadow-lg transform transition-all duration-500 hover:scale-105 hover:rotate-3 hover:shadow-2xl hover:shadow-green-500/50 animate-on-scroll scale-in" style="animation-delay: 0.2s;">
+                <svg class="w-[clamp(2rem,5vw,3rem)] h-[clamp(2rem,5vw,3rem)] mx-auto mb-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                </svg>
+                <h3 class="text-[clamp(1rem,2vw,1.25rem)] font-bold main-text font-roboto-mono">Expertise</h3>
+                <p class="text-[clamp(0.75rem,1vw,1rem)] text-gray-400 mt-2">Mastering code to deliver robust, scalable, and efficient solutions.</p>
+            </div>
+            <div class="about-card bg-gray-800 p-4 sm:p-5 md:p-6 rounded-xl shadow-lg transform transition-all duration-500 hover:scale-105 hover:rotate-3 hover:shadow-2xl hover:shadow-green-500/50 animate-on-scroll scale-in" style="animation-delay: 0.3s;">
+                <svg class="w-[clamp(2rem,5vw,3rem)] h-[clamp(2rem,5vw,3rem)] mx-auto mb-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 005.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                </svg>
+                <h3 class="text-[clamp(1rem,2vw,1.25rem)] font-bold main-text font-roboto-mono">Collaboration</h3>
+                <p class="text-[clamp(0.75rem,1vw,1rem)] text-gray-400 mt-2">Partnering with clients to turn visions into reality.</p>
+            </div>
+        </div>
+
+        <!-- Skills -->
+        <div class="mb-12 sm:mb-14 md:mb-16 w-full">
+            <h3 class="text-[clamp(1.5rem,2.5vw,2rem)] font-bold main-text text-center mb-8 animate-on-scroll fade-in-up font-roboto-mono">Our Skills</h3>
+            <!-- Skill Group 1 -->
+            <div class="skill-group skill-group-1 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 md:gap-8 mb-8 w-full">
+                <div class="skill-bar animate-on-scroll" data-duration="2">
+                    <div class="flex justify-between mb-2">
+                        <span class="text-[clamp(0.75rem,1vw,1rem)] main-text font-roboto-mono">JavaScript</span>
+                        <span class="text-[clamp(0.75rem,1vw,1rem)] text-green-400 skill-percentage" data-target="95">0%</span>
+                    </div>
+                    <div class="w-full bg-gray-700 rounded-full h-[clamp(0.75rem,1vw,1.5rem)]">
+                        <div class="bg-green-400 h-[clamp(0.75rem,1vw,1.5rem)] rounded-full progress-bar" style="width: 0" data-width="95"></div>
+                    </div>
+                </div>
+                <div class="skill-bar animate-on-scroll" data-duration="2.2">
+                    <div class="flex justify-between mb-2">
+                        <span class="text-[clamp(0.75rem,1vw,1rem)] main-text font-roboto-mono">Python</span>
+                        <span class="text-[clamp(0.75rem,1vw,1rem)] text-green-400 skill-percentage" data-target="90">0%</span>
+                    </div>
+                    <div class="w-full bg-gray-700 rounded-full h-[clamp(0.75rem,1vw,1.5rem)]">
+                        <div class="bg-green-400 h-[clamp(0.75rem,1vw,1.5rem)] rounded-full progress-bar" style="width: 0" data-width="90"></div>
+                    </div>
+                </div>
+                <div class="skill-bar animate-on-scroll" data-duration="2.4">
+                    <div class="flex justify-between mb-2">
+                        <span class="text-[clamp(0.75rem,1vw,1rem)] main-text font-roboto-mono">React</span>
+                        <span class="text-[clamp(0.75rem,1vw,1rem)] text-green-400 skill-percentage" data-target="85">0%</span>
+                    </div>
+                    <div class="w-full bg-gray-700 rounded-full h-[clamp(0.75rem,1vw,1.5rem)]">
+                        <div class="bg-green-400 h-[clamp(0.75rem,1vw,1.5rem)] rounded-full progress-bar" style="width: 0" data-width="85"></div>
+                    </div>
+                </div>
+                <div class="skill-bar animate-on-scroll" data-duration="2.6">
+                    <div class="flex justify-between mb-2">
+                        <span class="text-[clamp(0.75rem,1vw,1rem)] main-text font-roboto-mono">Node.js</span>
+                        <span class="text-[clamp(0.75rem,1vw,1rem)] text-green-400 skill-percentage" data-target="88">0%</span>
+                    </div>
+                    <div class="w-full bg-gray-700 rounded-full h-[clamp(0.75rem,1vw,1.5rem)]">
+                        <div class="bg-green-400 h-[clamp(0.75rem,1vw,1.5rem)] rounded-full progress-bar" style="width: 0" data-width="88"></div>
+                    </div>
+                </div>
+            </div>
+            <!-- Skill Group 2 -->
+            <div class="skill-group skill-group-2 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 md:gap-8 mb-8 w-full">
+                <div class="skill-bar animate-on-scroll" data-duration="2.1">
+                    <div class="flex justify-between mb-2">
+                        <span class="text-[clamp(0.75rem,1vw,1rem)] main-text font-roboto-mono">AWS</span>
+                        <span class="text-[clamp(0.75rem,1vw,1rem)] text-green-400 skill-percentage" data-target="80">0%</span>
+                    </div>
+                    <div class="w-full bg-gray-700 rounded-full h-[clamp(0.75rem,1vw,1.5rem)]">
+                        <div class="bg-green-400 h-[clamp(0.75rem,1vw,1.5rem)] rounded-full progress-bar" style="width: 0" data-width="80"></div>
+                    </div>
+                </div>
+                <div class="skill-bar animate-on-scroll" data-duration="2.3">
+                    <div class="flex justify-between mb-2">
+                        <span class="text-[clamp(0.75rem,1vw,1rem)] main-text font-roboto-mono">Docker</span>
+                        <span class="text-[clamp(0.75rem,1vw,1rem)] text-green-400 skill-percentage" data-target="82">0%</span>
+                    </div>
+                    <div class="w-full bg-gray-700 rounded-full h-[clamp(0.75rem,1vw,1.5rem)]">
+                        <div class="bg-green-400 h-[clamp(0.75rem,1vw,1.5rem)] rounded-full progress-bar" style="width: 0" data-width="82"></div>
+                    </div>
+                </div>
+                <div class="skill-bar animate-on-scroll" data-duration="2.5">
+                    <div class="flex justify-between mb-2">
+                        <span class="text-[clamp(0.75rem,1vw,1rem)] main-text font-roboto-mono">SQL</span>
+                        <span class="text-[clamp(0.75rem,1vw,1rem)] text-green-400 skill-percentage" data-target="92">0%</span>
+                    </div>
+                    <div class="w-full bg-gray-700 rounded-full h-[clamp(0.75rem,1vw,1.5rem)]">
+                        <div class="bg-green-400 h-[clamp(0.75rem,1vw,1.5rem)] rounded-full progress-bar" style="width: 0" data-width="92"></div>
+                    </div>
+                </div>
+                <div class="skill-bar animate-on-scroll" data-duration="2.7">
+                    <div class="flex justify-between mb-2">
+                        <span class="text-[clamp(0.75rem,1vw,1rem)] main-text font-roboto-mono">TypeScript</span>
+                        <span class="text-[clamp(0.75rem,1vw,1rem)] text-green-400 skill-percentage" data-target="87">0%</span>
+                    </div>
+                    <div class="w-full bg-gray-700 rounded-full h-[clamp(0.75rem,1vw,1.5rem)]">
+                        <div class="bg-green-400 h-[clamp(0.75rem,1vw,1.5rem)] rounded-full progress-bar" style="width: 0" data-width="87"></div>
+                    </div>
+                </div>
+            </div>
+            <!-- Skill Group 3 -->
+            <div class="skill-group skill-group-3 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 md:gap-8 mb-8 w-full">
+                <div class="skill-bar animate-on-scroll" data-duration="2.2">
+                    <div class="flex justify-between mb-2">
+                        <span class="text-[clamp(0.75rem,1vw,1rem)] main-text font-roboto-mono">HTML</span>
+                        <span class="text-[clamp(0.75rem,1vw,1rem)] text-green-400 skill-percentage" data-target="90">0%</span>
+                    </div>
+                    <div class="w-full bg-gray-700 rounded-full h-[clamp(0.75rem,1vw,1.5rem)]">
+                        <div class="bg-green-400 h-[clamp(0.75rem,1vw,1.5rem)] rounded-full progress-bar" style="width: 0" data-width="90"></div>
+                    </div>
+                </div>
+                <div class="skill-bar animate-on-scroll" data-duration="2.4">
+                    <div class="flex justify-between mb-2">
+                        <span class="text-[clamp(0.75rem,1vw,1rem)] main-text font-roboto-mono">CSS</span>
+                        <span class="text-[clamp(0.75rem,1vw,1rem)] text-green-400 skill-percentage" data-target="88">0%</span>
+                    </div>
+                    <div class="w-full bg-gray-700 rounded-full h-[clamp(0.75rem,1vw,1.5rem)]">
+                        <div class="bg-green-400 h-[clamp(0.75rem,1vw,1.5rem)] rounded-full progress-bar" style="width: 0" data-width="88"></div>
+                    </div>
+                </div>
+                <div class="skill-bar animate-on-scroll" data-duration="2.6">
+                    <div class="flex justify-between mb-2">
+                        <span class="text-[clamp(0.75rem,1vw,1rem)] main-text font-roboto-mono">GraphQL</span>
+                        <span class="text-[clamp(0.75rem,1vw,1rem)] text-green-400 skill-percentage" data-target="85">0%</span>
+                    </div>
+                    <div class="w-full bg-gray-700 rounded-full h-[clamp(0.75rem,1vw,1.5rem)]">
+                        <div class="bg-green-400 h-[clamp(0.75rem,1vw,1.5rem)] rounded-full progress-bar" style="width: 0" data-width="85"></div>
+                    </div>
+                </div>
+                <div class="skill-bar animate-on-scroll" data-duration="2.8">
+                    <div class="flex justify-between mb-2">
+                        <span class="text-[clamp(0.75rem,1vw,1rem)] main-text font-roboto-mono">MongoDB</span>
+                        <span class="text-[clamp(0.75rem,1vw,1rem)] text-green-400 skill-percentage" data-target="83">0%</span>
+                    </div>
+                    <div class="w-full bg-gray-700 rounded-full h-[clamp(0.75rem,1vw,1.5rem)]">
+                        <div class="bg-green-400 h-[clamp(0.75rem,1vw,1.5rem)] rounded-full progress-bar" style="width: 0" data-width="83"></div>
+                    </div>
+                </div>
+            </div>
+            <!-- Skill Group 4 -->
+            <div class="skill-group skill-group-4 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 md:gap-8 mb-8 w-full">
+                <div class="skill-bar animate-on-scroll" data-duration="2.3">
+                    <div class="flex justify-between mb-2">
+                        <span class="text-[clamp(0.75rem,1vw,1rem)] main-text font-roboto-mono">Kubernetes</span>
+                        <span class="text-[clamp(0.75rem,1vw,1rem)] text-green-400 skill-percentage" data-target="80">0%</span>
+                    </div>
+                    <div class="w-full bg-gray-700 rounded-full h-[clamp(0.75rem,1vw,1.5rem)]">
+                        <div class="bg-green-400 h-[clamp(0.75rem,1vw,1.5rem)] rounded-full progress-bar" style="width: 0" data-width="80"></div>
+                    </div>
+                </div>
+                <div class="skill-bar animate-on-scroll" data-duration="2.5">
+                    <div class="flex justify-between mb-2">
+                        <span class="text-[clamp(0.75rem,1vw,1rem)] main-text font-roboto-mono">Angular</span>
+                        <span class="text-[clamp(0.75rem,1vw,1rem)] text-green-400 skill-percentage" data-target="82">0%</span>
+                    </div>
+                    <div class="w-full bg-gray-700 rounded-full h-[clamp(0.75rem,1vw,1.5rem)]">
+                        <div class="bg-green-400 h-[clamp(0.75rem,1vw,1.5rem)] rounded-full progress-bar" style="width: 0" data-width="82"></div>
+                    </div>
+                </div>
+                <div class="skill-bar animate-on-scroll" data-duration="2.7">
+                    <div class="flex justify-between mb-2">
+                        <span class="text-[clamp(0.75rem,1vw,1rem)] main-text font-roboto-mono">PostgreSQL</span>
+                        <span class="text-[clamp(0.75rem,1vw,1rem)] text-green-400 skill-percentage" data-target="89">0%</span>
+                    </div>
+                    <div class="w-full bg-gray-700 rounded-full h-[clamp(0.75rem,1vw,1.5rem)]">
+                        <div class="bg-green-400 h-[clamp(0.75rem,1vw,1.5rem)] rounded-full progress-bar" style="width: 0" data-width="89"></div>
+                    </div>
+                </div>
+                <div class="skill-bar animate-on-scroll" data-duration="2.9">
+                    <div class="flex justify-between mb-2">
+                        <span class="text-[clamp(0.75rem,1vw,1rem)] main-text font-roboto-mono">Vue.js</span>
+                        <span class="text-[clamp(0.75rem,1vw,1rem)] text-green-400 skill-percentage" data-target="84">0%</span>
+                    </div>
+                    <div class="w-full bg-gray-700 rounded-full h-[clamp(0.75rem,1vw,1.5rem)]">
+                        <div class="bg-green-400 h-[clamp(0.75rem,1vw,1.5rem)] rounded-full progress-bar" style="width: 0" data-width="84"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Timeline -->
+        <div class="mb-12 sm:mb-14 md:mb-16 w-full">
+            <h3 class="text-[clamp(1.5rem,2.5vw,2rem)] font-bold main-text text-center mb-8 animate-on-scroll fade-in-up font-roboto-mono">Our Journey</h3>
+            <div class="relative w-full">
+                <div class="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-green-400 timeline-line"></div>
+                <div class="timeline-item mb-8 flex justify-between items-center w-full animate-on-scroll slide-in-left">
+                    <div class="w-5/12"></div>
+                    <div class="w-2/12 flex justify-center">
+                        <div class="w-[clamp(1rem,2vw,1.5rem)] h-[clamp(1rem,2vw,1.5rem)] bg-green-400 rounded-full timeline-dot"></div>
+                    </div>
+                    <div class="w-5/12 bg-gray-800 p-4 sm:p-5 md:p-6 rounded-xl shadow-lg transform transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-green-500/50 timeline-content">
+                        <h4 class="text-[clamp(0.875rem,1.5vw,1.125rem)] font-bold main-text font-roboto-mono">2020: Founded</h4>
+                        <p class="text-[clamp(0.75rem,1vw,0.875rem)] text-gray-400">Started as a small team with a big vision.</p>
+                    </div>
+                </div>
+                <div class="timeline-item mb-8 flex justify-between items-center w-full flex-row-reverse animate-on-scroll slide-in-right">
+                    <div class="w-5/12"></div>
+                    <div class="w-2/12 flex justify-center">
+                        <div class="w-[clamp(1rem,2vw,1.5rem)] h-[clamp(1rem,2vw,1.5rem)] bg-green-400 rounded-full timeline-dot"></div>
+                    </div>
+                    <div class="w-5/12 bg-gray-800 p-4 sm:p-5 md:p-6 rounded-xl shadow-lg transform transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-green-500/50 timeline-content">
+                        <h4 class="text-[clamp(0.875rem,1.5vw,1.125rem)] font-bold main-text font-roboto-mono">2022: First Major Project</h4>
+                        <p class="text-[clamp(0.75rem,1vw,0.875rem)] text-gray-400">Delivered a groundbreaking app for a global client.</p>
+                    </div>
+                </div>
+                <div class="timeline-item mb-8 flex justify-between items-center w-full animate-on-scroll slide-in-left">
+                    <div class="w-5/12"></div>
+                    <div class="w-2/12 flex justify-center">
+                        <div class="w-[clamp(1rem,2vw,1.5rem)] h-[clamp(1rem,2vw,1.5rem)] bg-green-400 rounded-full timeline-dot"></div>
+                    </div>
+                    <div class="w-5/12 bg-gray-800 p-4 sm:p-5 md:p-6 rounded-xl shadow-lg transform transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-green-500/50 timeline-content">
+                        <h4 class="text-[clamp(0.875rem,1.5vw,1.125rem)] font-bold main-text font-roboto-mono">2025: Global Expansion</h4>
+                        <p class="text-[clamp(0.75rem,1vw,0.875rem)] text-gray-400">Expanded our team and services worldwide.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tech Stack -->
+        <div class="mb-12 sm:mb-14 md:mb-16 w-full">
+            <h3 class="text-[clamp(1.5rem,2.5vw,2rem)] font-bold main-text text-center mb-8 animate-on-scroll fade-in-up font-roboto-mono">Our Tech Stack</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 sm:gap-6 md:gap-8 w-full">
+                <div class="tech-icon flex flex-col items-center animate-on-scroll scale-in" style="animation-delay: 0.1s;">
+                    <svg class="w-[clamp(2rem,5vw,3rem)] h-[clamp(2rem,5vw,3rem)] text-green-400 mb-2 transform hover:scale-115 hover:rotate-10 transition-all duration-300 hover:shadow-glow" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                    </svg>
+                    <span class="text-[clamp(0.75rem,1vw,0.875rem)] main-text font-roboto-mono">JavaScript</span>
+                </div>
+                <div class="tech-icon flex flex-col items-center animate-on-scroll scale-in" style="animation-delay: 0.2s;">
+                    <svg class="w-[clamp(2rem,5vw,3rem)] h-[clamp(2rem,5vw,3rem)] text-green-400 mb-2 transform hover:scale-115 hover:rotate-10 transition-all duration-300 hover:shadow-glow" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                    </svg>
+                    <span class="text-[clamp(0.75rem,1vw,0.875rem)] main-text font-roboto-mono">Python</span>
+                </div>
+                <div class="tech-icon flex flex-col items-center animate-on-scroll scale-in" style="animation-delay: 0.3s;">
+                    <svg class="w-[clamp(2rem,5vw,3rem)] h-[clamp(2rem,5vw,3rem)] text-green-400 mb-2 transform hover:scale-115 hover:rotate-10 transition-all duration-300 hover:shadow-glow" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path>
+                    </svg>
+                    <span class="text-[clamp(0.75rem,1vw,0.875rem)] main-text font-roboto-mono">React</span>
+                </div>
+                <div class="tech-icon flex flex-col items-center animate-on-scroll scale-in" style="animation-delay: 0.4s;">
+                    <svg class="w-[clamp(2rem,5vw,3rem)] h-[clamp(2rem,5vw,3rem)] text-green-400 mb-2 transform hover:scale-115 hover:rotate-10 transition-all duration-300 hover:shadow-glow" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path>
+                    </svg>
+                    <span class="text-[clamp(0.75rem,1vw,0.875rem)] main-text font-roboto-mono">Node.js</span>
+                </div>
+                <div class="tech-icon flex flex-col items-center animate-on-scroll scale-in" style="animation-delay: 0.5s;">
+                    <svg class="w-[clamp(2rem,5vw,3rem)] h-[clamp(2rem,5vw,3rem)] text-green-400 mb-2 transform hover:scale-115 hover:rotate-10 transition-all duration-300 hover:shadow-glow" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                    <span class="text-[clamp(0.75rem,1vw,0.875rem)] main-text font-roboto-mono">Docker</span>
+                </div>
+                <div class="tech-icon flex flex-col items-center animate-on-scroll scale-in" style="animation-delay: 0.6s;">
+                    <svg class="w-[clamp(2rem,5vw,3rem)] h-[clamp(2rem,5vw,3rem)] text-green-400 mb-2 transform hover:scale-115 hover:rotate-10 transition-all duration-300 hover:shadow-glow" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path>
+                    </svg>
+                    <span class="text-[clamp(0.75rem,1vw,0.875rem)] main-text font-roboto-mono">AWS</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="text-center animate-on-scroll pop-in w-full">
+            <a href="#contact" class="bg-green-500 hover:bg-green-600 hover:scale-115 text-white font-bold py-[clamp(0.75rem,1.5vw,1.25rem)] px-[clamp(1.5rem,2vw,2.5rem)] rounded-full transition-all duration-300 hover:shadow-2xl hover:shadow-green-500/70 text-[clamp(0.875rem,1.5vw,1.25rem)] animate-pulse font-roboto-mono">Join Our Journey</a>
+        </div>
+    </section>
+
+    <!-- JavaScript for Mobile Menu, Theme Toggle, Particles, Typing Effect, and Animations -->
+    <script>
+        // Variables
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const closeSidebarButton = document.getElementById('close-sidebar-button');
+        const sidebar = document.getElementById('sidebar');
+        const themeToggleButton = document.getElementById('theme-toggle-button');
+        const body = document.body;
+        const nav = document.querySelector('.navbar');
+        const hero = document.getElementById('hero');
+        const about = document.getElementById('about');
+        const sunIcon = document.getElementById('sun-icon');
+        const moonIcon = document.getElementById('moon-icon');
+        const mainTextElements = document.querySelectorAll('.main-text');
+        const aboutCards = document.querySelectorAll('.about-card, .timeline-content');
+        const heroButtons = document.querySelectorAll('.hero-buttons button');
+        const heroTextElements = document.querySelectorAll('.hero-text, .hero-subtext, .hero-desc, .hero-btn-text');
+        const dynamicWordElement = document.getElementById('dynamic-word');
+        const timelineDots = document.querySelectorAll('.timeline-dot');
+
+        // Mobile Menu Logic
+        mobileMenuButton.addEventListener('click', () => {
+            sidebar.classList.add('open');
+        });
+
+        closeSidebarButton.addEventListener('click', () => {
+            sidebar.classList.remove('open');
+        });
+
+        // Theme Toggle Logic
+        themeToggleButton.addEventListener('click', () => {
+            if (body.classList.contains('dark')) {
+                // Switch to Light Mode
+                body.classList.remove('dark');
+                body.classList.add('light');
+                nav.classList.add('light');
+                hero.classList.remove('dark');
+                hero.classList.add('light');
+                about.classList.remove('dark');
+                about.classList.add('light');
+                sidebar.classList.remove('dark');
+                sidebar.classList.add('light');
+                moonIcon.classList.add('hidden');
+                sunIcon.classList.remove('hidden');
+
+                // Update Colors
+                mainTextElements.forEach(el => el.style.color = '#1f2937');
+                heroTextElements.forEach(el => {
+                    if (el.classList.contains('hero-subtext')) {
+                        el.style.color = '#22c55e';
+                    } else if (el.classList.contains('hero-btn-text')) {
+                        if (el.classList.contains('bg-green-500')) {
+                            el.style.color = '#ffffff';
+                        } else {
+                            el.style.color = '#1f2937';
+                            el.style.borderColor = '#22c55e';
+                            el.classList.remove('hover:bg-green-400', 'hover:text-gray-900');
+                            el.classList.add('hover:bg-green-400', 'hover:text-gray-900');
+                        }
+                    } else {
+                        el.style.color = '#1f2937';
+                    }
+                });
+                aboutCards.forEach(el => el.style.backgroundColor = '#e5e7eb');
+                document.querySelectorAll('.tech-icon svg').forEach(el => el.style.stroke = '#22c55e');
+                document.querySelectorAll('.skill-bar .bg-green-400').forEach(el => el.style.backgroundColor = '#22c55e');
+                document.querySelectorAll('.skill-bar .text-green-400').forEach(el => el.style.color = '#22c55e');
+                document.querySelectorAll('.timeline-line, .timeline-dot').forEach(el => el.style.backgroundColor = '#22c55e');
+                dynamicWordElement.style.color = '#22c55e';
+                document.querySelectorAll('.animate-pulse').forEach(el => {
+                    el.classList.remove('hover:bg-green-600', 'hover:shadow-green-500/70');
+                    el.classList.add('hover:bg-green-600', 'hover:shadow-green-400/70');
+                });
+            } else {
+                // Switch to Dark Mode
+                body.classList.remove('light');
+                body.classList.add('dark');
+                nav.classList.remove('light');
+                hero.classList.remove('light');
+                hero.classList.add('dark');
+                about.classList.remove('light');
+                about.classList.add('dark');
+                sidebar.classList.remove('light');
+                sidebar.classList.add('dark');
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+
+                // Reset Colors
+                mainTextElements.forEach(el => el.style.color = '#ffffff');
+                heroTextElements.forEach(el => {
+                    if (el.classList.contains('hero-subtext')) {
+                        el.style.color = '#4ade80';
+                    } else if (el.classList.contains('hero-btn-text')) {
+                        el.style.color = '#ffffff';
+                        el.style.borderColor = '#4ade80';
+                        el.classList.remove('hover:bg-green-400', 'hover:text-gray-900');
+                        el.classList.add('hover:bg-green-400', 'hover:text-gray-900');
+                    } else {
+                        el.style.color = '#ffffff';
+                    }
+                });
+                aboutCards.forEach(el => el.style.backgroundColor = '#1f2937');
+                document.querySelectorAll('.tech-icon svg').forEach(el => el.style.stroke = '#4ade80');
+                document.querySelectorAll('.skill-bar .bg-green-400').forEach(el => el.style.backgroundColor = '#4ade80');
+                document.querySelectorAll('.skill-bar .text-green-400').forEach(el => el.style.color = '#4ade80');
+                document.querySelectorAll('.timeline-line, .timeline-dot').forEach(el => el.style.backgroundColor = '#4ade80');
+                dynamicWordElement.style.color = '#4ade80';
+                document.querySelectorAll('.animate-pulse').forEach(el => {
+                    el.classList.remove('hover:bg-green-600', 'hover:shadow-green-400/70');
+                    el.classList.add('hover:bg-green-600', 'hover:shadow-green-500/70');
+                });
+            }
+        });
+
+        // Typing Effect Logic
+        const words = ['Future', 'Tomorrow', 'Innovation', 'Success'];
+        let wordIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingSpeed = 80;
+        const deletingSpeed = 40;
+        const pauseBetweenWords = 2500;
+
+        function type() {
+            if (window.innerWidth < 640) {
+                dynamicWordElement.textContent = words[0];
+                return;
+            }
+            const currentWord = words[wordIndex];
+            if (!isDeleting) {
+                dynamicWordElement.textContent = currentWord.substring(0, charIndex + 1);
+                charIndex++;
+                if (charIndex === currentWord.length) {
+                    isDeleting = true;
+                    setTimeout(type, pauseBetweenWords);
+                } else {
+                    setTimeout(type, typingSpeed);
+                }
+            } else {
+                dynamicWordElement.textContent = currentWord.substring(0, charIndex);
+                charIndex--;
+                if (charIndex < 0) {
+                    isDeleting = false;
+                    wordIndex = (wordIndex + 1) % words.length;
+                    setTimeout(type, typingSpeed);
+                } else {
+                    setTimeout(type, deletingSpeed);
+                }
+            }
+        }
+
+        // Start Typing Effect
+        document.addEventListener('DOMContentLoaded', () => {
+            dynamicWordElement.style.color = body.classList.contains('dark') ? '#4ade80' : '#22c55e';
+            setTimeout(type, 1000);
+        });
+
+        // Particle Effect Logic
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particlesArray = [];
+
+        function setCanvasSize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        setCanvasSize();
+        window.addEventListener('resize', setCanvasSize);
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 5 + 2;
+                this.speedX = Math.random() * 1.5 - 0.75;
+                this.speedY = Math.random() * 1.5 - 0.75;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.size > 0.3) this.size -= 0.03;
+                if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+            }
+            draw() {
+                const isLightMode = document.body.classList.contains('light');
+                ctx.fillStyle = isLightMode ? 'rgba(34, 197, 94, 0.9)' : 'rgba(74, 222, 128, 0.9)';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particlesArray = [];
+            const particleCount = window.innerWidth < 640 ? 50 : window.innerWidth < 1024 ? 100 : 150;
+            for (let i = 0; i < particleCount; i++) {
+                particlesArray.push(new Particle());
+            }
+        }
+
+        function connectParticles() {
+            for (let a = 0; a < particlesArray.length; a++) {
+                for (let b = a; b < particlesArray.length; b++) {
+                    const dx = particlesArray[a].x - particlesArray[b].x;
+                    const dy = particlesArray[a].y - particlesArray[b].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < 80) {
+                        const isLightMode = document.body.classList.contains('light');
+                        ctx.strokeStyle = isLightMode ? `rgba(34, 197, 94, ${1 - distance / 80})` : `rgba(74, 222, 128, ${1 - distance / 80})`;
+                        ctx.lineWidth = 1.5;
+                        ctx.beginPath();
+                        ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                        ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+                particlesArray[i].draw();
+            }
+            connectParticles();
+            requestAnimationFrame(animateParticles);
+        }
+
+        initParticles();
+        animateParticles();
+        window.addEventListener('resize', initParticles);
+
+        // Scroll-Triggered Animations
+        const animateOnScroll = (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        };
+
+        const observer = new IntersectionObserver(animateOnScroll, {
+            threshold: 0.2
+        });
+
+        document.querySelectorAll('.animate-on-scroll').forEach(element => {
+            observer.observe(element);
+        });
+
+        // Slide Animations for Timeline
+        const slideAnimate = (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    if (entry.target.classList.contains('slide-in-left')) {
+                        entry.target.classList.add('animate-left');
+                    } else if (entry.target.classList.contains('slide-in-right')) {
+                        entry.target.classList.add('animate-right');
+                    }
+                }
+            });
+        };
+
+        const slideObserver = new IntersectionObserver(slideAnimate, {
+            threshold: 0.4
+        });
+
+        document.querySelectorAll('.slide-in-left, .slide-in-right').forEach(element => {
+            slideObserver.observe(element);
+        });
+
+        // Progress Bar and Percentage Counter Animation
+        const animateProgressBars = (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const progressBars = entry.target.querySelectorAll('.progress-bar');
+                    const skillPercentages = entry.target.querySelectorAll('.skill-percentage');
+                    progressBars.forEach((bar, index) => {
+                        const width = bar.getAttribute('data-width');
+                        const duration = bar.parentElement.parentElement.getAttribute('data-duration');
+                        bar.style.transition = `width ${duration}s ease-in-out`;
+                        bar.style.width = `${width}%`;
+
+                        const percentage = skillPercentages[index];
+                        const target = parseInt(percentage.getAttribute('data-target'));
+                        let current = 0;
+                        const increment = target / 50;
+                        percentage.style.transition = `text-shadow ${duration}s ease-in-out`;
+                        percentage.style.textShadow = '0 0 8px rgba(74, 222, 128, 0.8)';
+                        const updateCounter = () => {
+                            current += increment;
+                            if (current >= target) {
+                                current = target;
+                                percentage.style.textShadow = 'none';
+                                return;
+                            }
+                            percentage.textContent = `${Math.round(current)}%`;
+                            requestAnimationFrame(updateCounter);
+                        };
+                        updateCounter();
+                    });
+                } else {
+                    // Reset animations when out of view
+                    const progressBars = entry.target.querySelectorAll('.progress-bar');
+                    const skillPercentages = entry.target.querySelectorAll('.skill-percentage');
+                    progressBars.forEach(bar => {
+                        bar.style.transition = 'none';
+                        bar.style.width = '0';
+                    });
+                    skillPercentages.forEach(percentage => {
+                        percentage.style.transition = 'none';
+                        percentage.style.textShadow = 'none';
+                        percentage.textContent = '0%';
+                    });
+                }
+            });
+        };
+
+        const progressObserver = new IntersectionObserver(animateProgressBars, {
+            threshold: 0.5
+        });
+
+        document.querySelectorAll('.skill-group').forEach(group => {
+            progressObserver.observe(group);
+        });
+
+        // Timeline Dot Glow Animation
+        const animateDots = (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-glow');
+                }
+            });
+        };
+
+        const dotObserver = new IntersectionObserver(animateDots, {
+            threshold: 0.5
+        });
+
+        timelineDots.forEach(dot => {
+            dotObserver.observe(dot);
+        });
+    </script>
+</body>
+
+</html>
